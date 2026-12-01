@@ -25,7 +25,7 @@ resource wallRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
   name: guid(resourceGroup().id, name, 'event-wall-web-pubsub')
   properties: {
     roleName: roleName
-    description: 'Issue Web PubSub client tokens and broadcast to connections in a hub.'
+    description: 'Issue Web PubSub client tokens, allow clients to connect, and broadcast to a hub.'
     type: 'CustomRole'
     assignableScopes: [
       resourceGroup().id
@@ -36,6 +36,7 @@ resource wallRole 'Microsoft.Authorization/roleDefinitions@2022-04-01' = {
         notActions: []
         dataActions: [
           'Microsoft.SignalRService/WebPubSub/clientConnection/generateToken/action'
+          'Microsoft.SignalRService/WebPubSub/clientConnection/write'
           'Microsoft.SignalRService/WebPubSub/hub/send/action'
         ]
         notDataActions: []
