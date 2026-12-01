@@ -1,0 +1,17 @@
+components:
+  - name: wall
+    role: static
+    path: /
+    rootDirectory: frontend
+    output: .
+  - name: api
+    role: web
+    path: /api
+    rootDirectory: api
+    platform: nodejs
+    platformVersion: "24"
+    build: npm ci --omit=dev && cp -R server.mjs transport.mjs package.json node_modules "$DESTINATION_DIR/"
+    run:
+      start: node server.mjs
+      port: 8080
+      healthCheckPath: /api/health

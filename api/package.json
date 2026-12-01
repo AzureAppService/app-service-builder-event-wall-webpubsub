@@ -1,0 +1,15 @@
+{
+  "name": "northstar-event-wall-webpubsub",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "dev": "LOCAL_PREVIEW=1 node server.mjs",
+    "lint": "node --check server.mjs && node --check transport.mjs && node --check ../frontend/wall.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@azure/identity": "^4.13.0",
+    "@azure/web-pubsub": "^1.2.0"
+  }
+}

@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' wss://*.webpubsub.azure.com; object-src 'none'; base-uri 'none'; form-action 'self'">
+  <title>Northstar Live | Event wall</title>
+  <link rel="stylesheet" href="/wall.css">
+  <script src="/wall.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <div class="shell brand"><span class="star" aria-hidden="true">✦</span> NORTHSTAR <span class="live">LIVE</span></div>
+  </header>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">01 / NORTHSTAR COMMUNITY SUMMIT</div>
+      <h1>The event wall<span>.</span></h1>
+      <p>Share a quick takeaway or send some applause. Everyone watching sees it live.</p>
+      <div id="status" class="status" role="status">Connecting to the wall…</div>
+    </header>
+    <div class="layout">
+      <section class="card compose" aria-labelledby="compose-title">
+        <div class="eyebrow">JOIN THE CONVERSATION</div>
+        <h2 id="compose-title">Leave a note</h2>
+        <form id="compose">
+          <label for="name">Display name</label>
+          <input id="name" maxlength="24" placeholder="e.g. Alex" required>
+          <label for="text">Message <small id="count">0 / 240</small></label>
+          <textarea id="text" maxlength="240" rows="4" placeholder="What are you taking away from the event?"></textarea>
+          <fieldset>
+            <legend>Reaction <small>optional</small></legend>
+            <div class="reactions">
+              <button type="button" aria-label="Applause" aria-pressed="false" data-reaction="👏">👏</button>
+              <button type="button" aria-label="Celebrate" aria-pressed="false" data-reaction="🎉">🎉</button>
+              <button type="button" aria-label="Idea" aria-pressed="false" data-reaction="💡">💡</button>
+              <button type="button" aria-label="Love" aria-pressed="false" data-reaction="❤️">❤️</button>
+            </div>
+          </fieldset>
+          <button type="submit" id="post" disabled>Post to the wall <span aria-hidden="true">↗</span></button>
+          <p id="error" role="alert"></p>
+        </form>
+      </section>
+      <section class="card feed" aria-labelledby="feed-title">
+        <div class="eyebrow">HAPPENING NOW</div>
+        <h2 id="feed-title">Live feed</h2>
+        <p id="empty">You're all caught up. New posts appear here while you're connected.</p>
+        <ol id="messages" role="log" aria-labelledby="feed-title" aria-live="polite"></ol>
+      </section>
+    </div>
+    <footer>App Service Builder sample <span>•</span> Demo only. Please don't share private information.</footer>
+  </main>
+</body>
+</html>
